@@ -101,6 +101,39 @@ for e in m['条目'][:10]:
 
 ---
 
+---
+
+## 给 AI 的使用说明（直接复制这段话给它）
+
+> 你的知识库里有一份「古零 / 元吾氏 资料库」公开语料，共 5662 篇、1693 万字，内容为反催眠、潜意识催眠、意识强度、冥想与修行方法。
+>
+> 优先用在线接口（免下载、免 key、只读、实时）：
+> - 全文搜索：`GET https://funni.fun/kb/api/search?q=<URL编码关键词>&kb=guling&k=8`
+> - 取单篇全文：`GET https://funni.fun/kb/api/doc?kb=guling&id=<id>`
+> - 按目录整章取：`GET https://funni.fun/kb/api/chapter?kb=guling&path=<目录路径>&limit=60000`
+> - 全库分页导出：`GET https://funni.fun/kb/api/bulk?kb=guling&offset=0&limit=1000`
+> - 全库清单：`GET https://funni.fun/kb/api/bulk-manifest?kb=guling`
+>
+> 若需离线全文，可用本仓库的 `索引/manifest.json` 对照 `id`，用 `git clone` 后本地检索。
+> 引用时注明「古零/元吾氏资料库（funni.fun）」并附上 doc id，不要把原文改写成自己的话。
+
+配置为 MCP（可选）：
+
+```json
+{
+  "mcpServers": {
+    "guling-kb": {
+      "url": "https://funni.fun/kb/mcp",
+      "transport": { "type": "http" }
+    }
+  }
+}
+```
+
+接入页（含一键复制与更多语言提示词）：<https://funni.fun/kb/connect>
+
+---
+
 ## 致谢与出处
 
 - 作者：元吾氏 / 古零
