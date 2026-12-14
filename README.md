@@ -1,7 +1,8 @@
-# 古零 / 元吾氏 资料库（公开可检索版）
+# funni.fun 知识库 · 古零 / 元吾氏 资料库（公开可检索版）
 
-> 本仓库由「倪海厦资料库 / 古零资料库」项目二次整理并公开发布，**供同类学习者检索、下载与 AI 引用**。
-> 整理者主页：<https://funni.fun>
+> 本仓库是 **[funni.fun](https://funni.fun)** 知识库项目的公开语料库，**供同类学习者检索、下载与 AI 引用**。
+>
+> 内容为元吾氏（网名「古零」）及其相关公众号、官网、wiki 的**公开内容合集**。整理者主页：<https://funni.fun>
 
 ---
 
@@ -84,7 +85,7 @@ curl "https://funni.fun/kb/api/bulk?kb=guling&offset=0&limit=1000" > page1.json
 ## 本地使用
 
 ```bash
-git clone https://github.com/<owner>/<repo>.git
+git clone https://github.com/funni-fun165/funni-fun.git
 cd <repo>
 
 # 全文检索（ripgrep）
@@ -122,7 +123,7 @@ for e in m['条目'][:10]:
 ```json
 {
   "mcpServers": {
-    "guling-kb": {
+    "funni-kb": {
       "url": "https://funni.fun/kb/mcp",
       "transport": { "type": "http" }
     }
@@ -146,3 +147,4 @@ for e in m['条目'][:10]:
 ---
 
 **整理者**：[funni.fun](https://funni.fun) · 倪海厦资料库 / 古零资料库项目
+仓库：<https://github.com/funni-fun165/funni-fun>
