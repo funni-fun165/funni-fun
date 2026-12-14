@@ -15,6 +15,45 @@
 - 每个文件一个一级标题，保留原始段落与对话结构
 - 全文机器可检索，适合喂给 AI 做问答与检索
 
+## 怎么找到资料（三种检索方式）
+
+> 第一次用不知道搜什么？直接看网页版就行，不用装任何东西。
+
+| 方式 | 适合谁 | 地址 / 命令 |
+|---|---|---|
+| **① 网页全文检索**（推荐） | 所有人 | <https://funni.fun/kb/search.html> |
+| **② 在线 API** | 写程序、接 AI | `GET https://funni.fun/kb/api/search?q=<关键词>&kb=guling&k=20` |
+| **③ 本地检索脚本** | 已 clone 仓库、想离线搜 | `python3 检索.py 意识强度` |
+
+### ① 网页全文检索
+
+<https://funni.fun/kb/search.html>
+
+- 支持**任意中文词，包括两字词**（「意识」「出体」「本源」都能搜）
+- 顶部有**热门词**可直接点，**22 个栏目**可筛选（只在「反催眠答疑wiki」里搜等）
+- 结果**直接给原文片段**，点标题看全文
+- 不需要注册、不需要 key、无限次
+- 单篇原文另有固定网址：<https://funni.fun/kb/doc/guling/4035>（搜索引擎可收录）
+
+### ③ 本地检索脚本
+
+仓库自带 `检索.py`，**纯标准库、无需联网**：
+
+```bash
+python3 检索.py --build                 # 首次建索引（约 1 分钟）
+python3 检索.py 意识强度                # 搜
+python3 检索.py 意识 --limit 20         # 多看几条
+python3 检索.py 意识强度 --group 集录   # 只在某个栏目里搜
+python3 检索.py --stats                 # 看库有多大
+```
+
+它用**二字组**切分中文，所以两字词也能搜到 —— 这是 GitHub 站内搜索和很多搜索工具做不到的
+（GitHub 站内搜索需要登录，且不索引中文正文）。
+
+> ⚠️ 索引文件 `.检索索引.sqlite`（约 166 MB）**不进 git**，首次运行自动生成。
+
+---
+
 ## 目录结构
 
 ```
@@ -68,6 +107,9 @@
 | 整章取文 | `GET https://funni.fun/kb/api/chapter?kb=guling&path=<目录>&limit=60000` |
 | 整库分页导出 | `GET https://funni.fun/kb/api/bulk?kb=guling&offset=0&limit=1000` |
 | 导出清单 | `GET https://funni.fun/kb/api/bulk-manifest?kb=guling` |
+| 按栏目筛 | `GET https://funni.fun/kb/api/search?q=意识&kb=guling&grp=意识强度体系` |
+| 单篇网页（可被搜索引擎收录） | <https://funni.fun/kb/doc/guling/4035> |
+| 站点地图（12721 个页面） | <https://funni.fun/sitemap.xml> |
 | MCP（协议 2025-06-18） | `POST https://funni.fun/kb/mcp` |
 
 ```bash
